@@ -89,14 +89,8 @@ class GiftPaymentStatusChangeHandler extends AbstractListener
 
                 // attach invoice
                 try {
-                    $attachment = $this->invoiceGenerator->renderInvoiceMailAttachment($payment);
-                    if ($attachment) {
-                        $attachments[] =[
-                            'content' => $attachment['content'],
-                            'file' => $attachment['file'],
-                            'mime_type' => 'application/pdf',
-                        ];
-                    }
+                    $invoiceAttachments = $this->invoiceGenerator->renderInvoiceMailAttachments($payment);
+                    $attachments = array_merge($attachments, $invoiceAttachments);
                 } catch (PaymentNotInvoiceableException $e) {
                     // Do nothing, no invoice attachment; exception may be raised for valid payments that are not invoiceable
                 } catch (InvoiceGenerationException $e) {
