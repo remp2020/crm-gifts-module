@@ -3,6 +3,7 @@
 namespace Crm\GiftsModule\Components\PaymentSuccessGiftSubscriptionAddressWidget;
 
 use Crm\ApplicationModule\Models\Widget\BaseLazyWidget;
+use Crm\ApplicationModule\Models\Widget\PublicWidget;
 use Crm\GiftsModule\Forms\GiftSubscriptionAddressFormFactory;
 use Crm\GiftsModule\Models\PaymentItem\GiftPaymentItem;
 use Crm\PaymentsModule\Models\Gateways\BankTransfer;
@@ -10,6 +11,7 @@ use Crm\PaymentsModule\Models\Payment\PaymentStatusEnum;
 use Crm\PaymentsModule\Models\PaymentAwareInterface;
 use Nette\Database\Table\ActiveRow;
 
+#[PublicWidget]
 class PaymentSuccessGiftSubscriptionAddressWidget extends BaseLazyWidget
 {
     private $templatePath = __DIR__ . DIRECTORY_SEPARATOR . 'payment_success_gift_subscription_address_widget.latte';
