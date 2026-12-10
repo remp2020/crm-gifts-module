@@ -5,8 +5,8 @@ namespace Crm\GiftsModule\Events;
 use Crm\ApplicationModule\Models\Config\ApplicationConfig;
 use Crm\GiftsModule\Repositories\PaymentGiftCouponsRepository;
 use Crm\InvoicesModule\Models\Generator\InvoiceGenerationException;
-use Crm\InvoicesModule\Models\Generator\InvoiceGenerator;
 use Crm\InvoicesModule\Models\Generator\PaymentNotInvoiceableException;
+use Crm\InvoicesModule\Models\Invoice\InvoiceMailAttachments;
 use Crm\PaymentsModule\Events\PaymentChangeStatusEvent;
 use Crm\PaymentsModule\Models\Payment\PaymentStatusEnum;
 use Crm\SubscriptionsModule\Models\Subscription\StopSubscriptionHandler;
@@ -27,7 +27,7 @@ class GiftPaymentStatusChangeHandler extends AbstractListener
         private readonly ApplicationConfig $applicationConfig,
         private readonly Emitter $emitter,
         private readonly PaymentGiftCouponsRepository $paymentGiftCouponsRepository,
-        private readonly InvoiceGenerator $invoiceGenerator,
+        private readonly InvoiceMailAttachments $invoiceMailAttachments,
         private readonly StopSubscriptionHandler $stopSubscriptionHandler,
     ) {
     }
@@ -89,7 +89,7 @@ class GiftPaymentStatusChangeHandler extends AbstractListener
 
                 // attach invoice
                 try {
-                    $invoiceAttachments = $this->invoiceGenerator->renderInvoiceMailAttachments($payment);
+                    $invoiceAttachments = $this->invoiceMailAttachments->get($payment);
                     $attachments = array_merge($attachments, $invoiceAttachments);
                 } catch (PaymentNotInvoiceableException $e) {
                     // Do nothing, no invoice attachment; exception may be raised for valid payments that are not invoiceable
